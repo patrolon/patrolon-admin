@@ -1,0 +1,12 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.3.8/schema.json",
+	"extends": ["@mr.karakus/biome-config/react"],
+	"overrides": [
+		{
+			"includes": ["src/types/protocol.d.ts"],
+			"formatter": { "enabled": false },
+			"linter": { "enabled": false },
+			"assist": { "enabled": false }
+		}
+	]
+}
