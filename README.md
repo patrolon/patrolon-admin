@@ -21,7 +21,6 @@
 <p>
   <a href="https://github.com/patrolon/patrolon-core">🧠 Core</a> ·
   <b>🖥️ Admin</b> ·
-  <a href="https://github.com/patrolon/patrolon-mobile">📱 Mobile</a> ·
   <a href="https://github.com/patrolon/patrolon-agent-linux">🐧 Agent</a> ·
   <a href="https://github.com/patrolon/patrolon-dockerproxy">🚧 Docker proxy</a> ·
   <a href="https://github.com/patrolon/patrolon-protocol">📜 Protocol</a>
