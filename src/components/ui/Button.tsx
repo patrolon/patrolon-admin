@@ -18,6 +18,7 @@ const variants = cva(
 			size: {
 				default: 'h-10 px-4',
 				sm: 'h-8 px-3',
+				md: 'h-9 px-3',
 				lg: 'h-11 px-5 text-base',
 				icon: 'size-9',
 			},

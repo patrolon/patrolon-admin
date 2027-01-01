@@ -255,10 +255,6 @@ export const en = {
 	'icons.failed': 'The icon list could not be downloaded.',
 	'icons.attribution': 'Icons (resized):',
 	'icons.off': 'Icons from the internet are turned off.',
-	'icons.find': 'Find icons',
-	'icons.noneFound': 'No matching icon was found.',
-	'icons.confirm': 'Save these icons?',
-	'icons.saved': 'Icons saved.',
 	'icons.setting': 'App icons',
 	'icons.settingSwitch': 'Get icons from the internet',
 	'icons.privacy':

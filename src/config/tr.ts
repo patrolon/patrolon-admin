@@ -263,10 +263,6 @@ export const tr: Record<MessageKey, string> = {
 	'icons.failed': 'İkon listesi indirilemedi.',
 	'icons.attribution': 'İkonlar (yeniden boyutlandırılır):',
 	'icons.off': 'İnternetten ikon alma kapalı.',
-	'icons.find': 'İkonları bul',
-	'icons.noneFound': 'Eşleşen ikon bulunamadı.',
-	'icons.confirm': 'Bu ikonlar kaydedilsin mi?',
-	'icons.saved': 'İkonlar kaydedildi.',
 	'icons.setting': 'Uygulama ikonları',
 	'icons.settingSwitch': 'İnternetten ikon al',
 	'icons.privacy':
