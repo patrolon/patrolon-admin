@@ -417,6 +417,67 @@ describe('NUT sunucuları', () => {
 	});
 });
 
+describe("agent'lar", () => {
+	it("Entegrasyonlar'da türüyle listeler, onayla siler", async () => {
+		const agent = (id: string, os?: string) => ({
+			id,
+			name: `agent-${id}`,
+			version: '0.1.0',
+			online: true,
+			os,
+		});
+		FakeSocket.replies['agents.list'] = () => ({
+			items: [
+				agent('a', 'traefik'),
+				agent('b', 'speedtest'),
+				agent('c', 'truenas'),
+				agent('d', 'debian'),
+				agent('e'),
+			],
+		});
+		FakeSocket.replies['agents.remove'] = () => ({});
+		await open('integrations');
+
+		for (const type of [
+			'Traefik',
+			'Speedtest Tracker',
+			'TrueNAS',
+			'Linux',
+			'unknown',
+		]) {
+			expect(screen.getByRole('cell', { name: type })).toBeDefined();
+		}
+		const [first] = screen.getAllByRole('button', { name: 'Remove' });
+		await act(async () => {
+			fireEvent.click(first as HTMLElement);
+		});
+		expect(sentTypes()).not.toContain('agents.remove');
+		await answer('Remove');
+		expect(sentTypes()).toContain('agents.remove');
+	});
+
+	it('Add agent eşleştirmeyi agent koduyla açar', async () => {
+		FakeSocket.replies['agents.list'] = () => ({ items: [] });
+		FakeSocket.replies['pairing.create'] = () => ({
+			id: 'p1',
+			code: 'AGENT123',
+			expiresAt: new Date(Date.now() + 300_000).toISOString(),
+		});
+		await open('integrations');
+
+		await click('Add agent');
+
+		expect(await screen.findByText('AGENT123')).toBeDefined();
+		const created = FakeSocket.last.sent.filter(
+			(message) => message.type === 'pairing.create',
+		);
+		expect(created.map((message) => message.payload)).toEqual([
+			{ kind: 'agent' },
+		]);
+		expect(window.location.hash).toBe('#pairing');
+	});
+});
+
 describe('görünüm', () => {
 	it('tema seçimini uygular ve saklar', () => {
 		render(<App />);

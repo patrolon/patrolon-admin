@@ -54,6 +54,9 @@ export const tr: Record<MessageKey, string> = {
 		'"{name}" iptal edilsin mi? Erişimi kesilir, yeniden eşleştirmek gerekir.',
 	'agents.title': "Agent'lar",
 	'agents.version': 'Sürüm',
+	'agents.add': 'Agent ekle',
+	'agents.type': 'Tür',
+	'agents.unknownType': 'bilinmiyor',
 	'agents.remove': 'Sil',
 	'agents.removeConfirm':
 		'"{name}" silinsin mi? Erişimi kesilir, yeniden eşleştirmek gerekir.',
@@ -94,6 +97,8 @@ export const tr: Record<MessageKey, string> = {
 	'apikeys.revoke': 'İptal et',
 	'apikeys.revokeConfirm':
 		'"{name}" iptal edilsin mi? Bu anahtarı kullanan script\'ler çalışmaz.',
+	'integrations.description':
+		"Core'a veri gönderen agent'lar ve NUT sunucuları.",
 	'integrations.title': 'NUT sunucuları',
 	'integrations.hint':
 		"Core, UPS değerlerini bir NUT sunucusundan okur (ör. PeaNUT'un kullandığı sunucu). Yalnız okur, komut göndermez.",
@@ -137,7 +142,7 @@ export const tr: Record<MessageKey, string> = {
 	'pairing.phoneStep3': 'Kamera yoksa adresi ve kodu elle girin.',
 	'pairing.agentStep1': "Sunucuya Patrolon agent'ını kurun.",
 	'pairing.agentStep2': 'Aşağıdaki kodu PATROLON_PAIRING_CODE olarak girin.',
-	'pairing.agentStep3': "Agent'ı başlatın; Cihazlar sayfasında görünür.",
+	'pairing.agentStep3': "Agent'ı başlatın; Entegrasyonlar sayfasında görünür.",
 	'pairing.secret': 'Bu QR kodu gizli anahtar taşır. Paylaşmayın.',
 	'pairing.copyCode': 'Kodu kopyala',
 	'pairing.copyAddress': 'Adresi kopyala',
@@ -146,12 +151,12 @@ export const tr: Record<MessageKey, string> = {
 	'devices.description':
 		'Şu an nelerin bağlı olduğunu görün ve erişimi yönetin.',
 	'devices.onlinePhones': 'Çevrimiçi telefon',
-	'devices.onlineAgents': 'Çevrimiçi agent',
 	'devices.empty': 'Eşleştirilmiş telefon yok',
 	'devices.emptyHint': 'Eşleştirme sayfasından kod oluşturun.',
 	'devices.revokeTitle': 'Telefon iptal edilsin mi?',
 	'devices.revoked': '"{name}" iptal edildi.',
 	'agents.empty': 'Henüz agent yok',
+	'agents.emptyHint': 'Bir sunucu veya hizmeti izlemek için agent ekleyin.',
 	'agents.removeTitle': 'Agent silinsin mi?',
 	'agents.removed': '"{name}" silindi.',
 	'presence.empty': 'Bağlı kimse yok',
