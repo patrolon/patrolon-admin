@@ -12,6 +12,7 @@ import ApiKeys from '../views/ApiKeys';
 import Apps from '../views/Apps';
 import Channels from '../views/Channels';
 import Devices from '../views/Devices';
+import Domains from '../views/Domains';
 import Integrations from '../views/Integrations';
 import Pairing from '../views/Pairing';
 import Settings from '../views/Settings';
@@ -27,6 +28,7 @@ import Dialog from './ui/Dialog';
 const VIEWS = {
 	pairing: Pairing,
 	apps: Apps,
+	domains: Domains,
 	devices: Devices,
 	integrations: Integrations,
 	channels: Channels,

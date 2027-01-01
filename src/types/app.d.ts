@@ -2,6 +2,7 @@ import type {
 	AdminStatus,
 	App,
 	AppSuggestion,
+	Domain,
 	Info,
 	TokenResponse,
 } from './protocol';
@@ -9,6 +10,7 @@ import type {
 export type RouteId =
 	| 'pairing'
 	| 'apps'
+	| 'domains'
 	| 'devices'
 	| 'channels'
 	| 'apikeys'
@@ -86,6 +88,9 @@ export interface AppDraft {
 	key: number;
 	app: Partial<App>;
 }
+
+/** Form content: an empty object adds a new domain. */
+export type DomainDraft = Partial<Domain>;
 
 export interface DomainGroup {
 	/** Registrable domain, or '' for addresses that have none. */

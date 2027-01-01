@@ -1,4 +1,5 @@
 import {
+	Globe,
 	KeyRound,
 	LayoutGrid,
 	LogOut,
@@ -21,6 +22,7 @@ import Button from './ui/Button';
 const ICONS: Record<RouteId, LucideIcon> = {
 	pairing: QrCode,
 	apps: LayoutGrid,
+	domains: Globe,
 	devices: MonitorSmartphone,
 	integrations: PlugZap,
 	channels: Send,
