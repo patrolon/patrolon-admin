@@ -2,7 +2,7 @@
 export type Status = "healthy" | "degraded" | "down" | "unknown";
 export type ResourceKind = "container" | "disk" | "interface" | "check" | "custom" | "ups"
 	| "pool" | "drive" | "alert" | "system"
-	| "route" | "service" | "certificate";
+	| "route" | "service" | "certificate" | "speedtest";
 export type Severity = "info" | "warning" | "critical";
 export type IncidentState = "open" | "acknowledged" | "resolved";
 
@@ -431,3 +431,56 @@ export type RouteAttributes = {
 export type ServiceAttributes = { serversUp?: string; serversTotal?: string; provider?: string };
 export type CertificateAttributes = { notAfter?: string };
 export type TraefikMetric = "requestsPerSec" | "error4xxPercent" | "error5xxPercent" | "latencyMs";
+
+// A Speedtest Tracker host has os "speedtest" and two resources: the system one
+// and kind "speedtest", externalId "speedtest". Status "down": the newest test
+// failed; "degraded": see the "reason" attribute.
+export interface SpeedtestAttributes {
+	testedAt?: string; // RFC 3339
+	downloadBitsPerSec?: string;
+	uploadBitsPerSec?: string;
+	latencyMs?: string;
+	jitterMs?: string;
+	packetLossPercent?: string;
+	isp?: string;
+	serverName?: string;
+	serverLocation?: string;
+	reason?: "failed" | "slow" | "stale";
+}
+export type SpeedtestMetric = "downloadBitsPerSec" | "uploadBitsPerSec" | "latencyMs" | "jitterMs" | "packetLossPercent";
+
+// Watched domain names. Devices: domains.list -> { items: Domain[] },
+// domains.history {id} -> { items: DomainChange[] }, domains.refresh {id} ->
+// Domain (rate limited). Admin: domains.save DomainRequest -> Domain,
+// domains.remove {id}, domains.suggestions -> { items: DomainSuggestion[] }.
+// Broadcast "domains.changed" has no payload.
+export interface Domain {
+	id: string;
+	name: string;
+	status: Status;
+	registrar?: string;
+	expiresAt?: string;
+	expirySource?: "rdap" | "whois" | "manual";
+	certExpiresAt?: string;
+	certIssuer?: string;
+	a?: string[];
+	aaaa?: string[];
+	mx?: string[];
+	ns?: string[];
+	checkedAt?: string;
+	problem?: string;
+}
+export interface DomainRequest {
+	id?: string;
+	name: string;
+	expiresOn?: string; // YYYY-MM-DD
+}
+export interface DomainChange {
+	at: string;
+	field: "registrar" | "expiresAt" | "certIssuer" | "a" | "aaaa" | "mx" | "ns";
+	before?: string[];
+	after?: string[];
+}
+export interface DomainSuggestion {
+	name: string;
+}
