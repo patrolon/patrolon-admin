@@ -1,5 +1,5 @@
 import { ChevronRight, Server, Smartphone } from 'lucide-react';
-import { useId, useState } from 'react';
+import { useEffect, useEffectEvent, useId, useState } from 'react';
 import ErrorState from '../components/ErrorState';
 import PageHeader from '../components/PageHeader';
 import PairingCode from '../components/PairingCode';
@@ -47,6 +47,20 @@ const Pairing = () => {
 				await client.request<PairingCreated>('pairing.create', { kind }),
 			);
 		});
+
+	// "Add agent" elsewhere links here with the kind already chosen.
+	const createRequested = useEffectEvent(() => {
+		if (window.location.hash === '#pairing/agent') {
+			window.history.replaceState(null, '', '#pairing');
+			create('agent');
+		}
+	});
+
+	useEffect(() => {
+		if (status === 'open') {
+			createRequested();
+		}
+	}, [status]);
 
 	const cancelByUser = () =>
 		action.run(async () => {

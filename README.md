@@ -59,7 +59,7 @@ The screenshots show made up data.
 | Feature | What you get |
 |---|---|
 | 📲 **Pairing** | A QR code and single use code for phones, a code for agents, with a countdown |
-| 🟢 **Devices** | Live connections, revoking phones and removing agents |
+| 🟢 **Devices** | Live connections and revoking phones |
 | 🔋 **Integrations** | NUT (UPS) servers, read only, with status and the units found |
 | 🔔 **Channels** | ntfy, webhook, Telegram and Native Push, with a test message |
 | 🧩 **Apps** | The app catalog of the mobile app, ordered by drag and drop, with icons you upload or take from selfh.st/icons |

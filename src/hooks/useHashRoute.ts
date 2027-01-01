@@ -8,7 +8,8 @@ const subscribe = (onChange: () => void) => {
 };
 
 const getRoute = (): RouteId => {
-	const hash = window.location.hash.slice(1);
+	// A part after the slash is an intent for the view, not another route.
+	const [hash] = window.location.hash.slice(1).split('/');
 	return ROUTES.find((route) => route.id === hash)?.id ?? 'pairing';
 };
 
