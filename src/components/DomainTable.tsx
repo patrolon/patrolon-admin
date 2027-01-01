@@ -5,6 +5,7 @@ import { useLocale } from '../stores/locale';
 import type { Domain } from '../types/protocol';
 import { formatDate, formatDay } from '../utils/format';
 import DomainExpiry from './DomainExpiry';
+import DomainIcon from './DomainIcon';
 import Badge from './ui/Badge';
 import Button from './ui/Button';
 import Table from './ui/Table';
@@ -51,15 +52,18 @@ const DomainTable = ({
 			{domains.map((domain) => (
 				<tr key={domain.id}>
 					<td>
-						<button
-							type="button"
-							className="max-w-64 truncate font-medium underline-offset-4 hover:underline"
-							title={domain.name}
-							aria-label={t('domains.details', { name: domain.name })}
-							onClick={() => onShow(domain)}
-						>
-							{domain.name}
-						</button>
+						<div className="flex items-center gap-3">
+							<DomainIcon icon={domain.icon} />
+							<button
+								type="button"
+								className="max-w-64 truncate font-medium underline-offset-4 hover:underline"
+								title={domain.name}
+								aria-label={t('domains.details', { name: domain.name })}
+								onClick={() => onShow(domain)}
+							>
+								{domain.name}
+							</button>
+						</div>
 					</td>
 					<td>
 						<Badge tone={TONES[domain.status]}>

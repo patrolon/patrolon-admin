@@ -1,6 +1,7 @@
 import { useT } from '../hooks/useT';
 import type { Domain } from '../types/protocol';
 import DomainHistory from './DomainHistory';
+import DomainIcon from './DomainIcon';
 import Button from './ui/Button';
 import Dialog from './ui/Dialog';
 
@@ -26,7 +27,12 @@ const DomainDetails = ({
 		>
 			{domain && (
 				<div className="grid gap-5 p-5 sm:p-6">
-					<h2 className="break-words font-semibold text-base">{title}</h2>
+					<div className="flex items-center gap-3">
+						<DomainIcon icon={domain.icon} />
+						<h2 className="min-w-0 break-words font-semibold text-base">
+							{title}
+						</h2>
+					</div>
 					{domain.certIssuer && (
 						<p className="break-words text-sm">
 							{t('domains.issuer')}: {domain.certIssuer}

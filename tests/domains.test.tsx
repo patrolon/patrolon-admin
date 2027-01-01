@@ -112,6 +112,21 @@ describe('Domains', () => {
 		expect(screen.getByText(/entered by hand/)).toBeTruthy();
 	});
 
+	it('draws only an embedded favicon and falls back when it breaks', async () => {
+		const icon = 'data:image/png;base64,AAAA';
+		items = [
+			{ ...domain, icon },
+			{ ...domain, id: 'd2', name: 'other.test', icon: 'https://x.test/i.png' },
+		];
+		await open();
+		const images = () => [...document.querySelectorAll('tbody img')];
+		expect(images().map((image) => image.getAttribute('src'))).toEqual([icon]);
+		await act(async () => {
+			fireEvent.error(images()[0] as Element);
+		});
+		expect(images()).toEqual([]);
+	});
+
 	it('saves a new domain with a manual expiry date', async () => {
 		await open();
 		await click('Add domain');
