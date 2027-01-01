@@ -214,6 +214,10 @@ export const en = {
 	'apps.emptyHint': 'Add one by hand or from a Traefik suggestion.',
 	'apps.url': 'Address (URL)',
 	'apps.urlInvalid': 'Enter an address that starts with http:// or https://.',
+	'apps.healthCustom': 'Custom health address',
+	'apps.healthHint':
+		'Core sends requests to this address; the app’s status is decided by it.',
+	'apps.healthUrl': 'Health address (URL)',
 	'apps.descriptionField': 'Description (optional)',
 	'apps.version': 'Version (optional)',
 	'apps.resource': 'Linked resource',

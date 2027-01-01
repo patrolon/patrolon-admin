@@ -222,6 +222,10 @@ export const tr: Record<MessageKey, string> = {
 	'apps.emptyHint': 'Elle ya da Traefik önerisinden ekleyin.',
 	'apps.url': 'Adres (URL)',
 	'apps.urlInvalid': 'http:// veya https:// ile başlayan bir adres girin.',
+	'apps.healthCustom': 'Özel sağlık adresi',
+	'apps.healthHint':
+		'Core bu adrese istek atar; uygulamanın durumu buradan belirlenir.',
+	'apps.healthUrl': 'Sağlık adresi (URL)',
 	'apps.descriptionField': 'Açıklama (isteğe bağlı)',
 	'apps.version': 'Sürüm (isteğe bağlı)',
 	'apps.resource': 'Bağlı kaynak',
