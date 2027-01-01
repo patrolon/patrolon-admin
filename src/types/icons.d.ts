@@ -9,10 +9,3 @@ export interface IconIndexState {
 	entries: IconEntry[] | null;
 	failed: boolean;
 }
-
-export interface IconMatch {
-	id: string;
-	name: string;
-	slug: string;
-	data: string;
-}

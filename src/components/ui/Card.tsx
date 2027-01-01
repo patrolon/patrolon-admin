@@ -28,7 +28,12 @@ const Card = ({
 			)}
 		>
 			{title && (
-				<header className="mb-5 flex flex-wrap items-start gap-3">
+				<header
+					className={cn(
+						'mb-5 flex flex-wrap gap-3',
+						description ? 'items-start' : 'items-center',
+					)}
+				>
 					{Icon && (
 						<span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
 							<Icon className="size-5" />

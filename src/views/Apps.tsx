@@ -4,7 +4,6 @@ import AppGrid from '../components/AppGrid';
 import AppModal from '../components/AppModal';
 import AppSuggestions from '../components/AppSuggestions';
 import ErrorState from '../components/ErrorState';
-import IconFinder from '../components/IconFinder';
 import ListContent from '../components/ListContent';
 import PageHeader from '../components/PageHeader';
 import Alert from '../components/ui/Alert';
@@ -17,11 +16,10 @@ import { useReorder } from '../hooks/useReorder';
 import { useSocket } from '../hooks/useSocket';
 import { useT } from '../hooks/useT';
 import { confirm } from '../stores/confirm';
-import { useRemoteIcons } from '../stores/remoteIcons';
 import { toast } from '../stores/toast';
 import type { AppDraft, SocketClient } from '../types/app';
 import type { App, AppsResponse, Resource } from '../types/protocol';
-import { isIcon, nextPosition } from '../utils/apps';
+import { nextPosition } from '../utils/apps';
 
 // Status and uptime follow the linked resources.
 const RELOAD_ON = ['apps.changed', 'event.created'] as const;
@@ -38,7 +36,6 @@ const Apps = () => {
 	const { apps, move, ...reorder } = useReorder(catalog);
 	const resources = useList<Resource>('resources.list');
 	const action = useAction();
-	const remoteIcons = useRemoteIcons();
 	const [draft, setDraft] = useState<AppDraft | null>(null);
 	const disabled = action.busy || reorder.busy || status !== 'open';
 	const editing = draft?.app.id
@@ -76,15 +73,10 @@ const Apps = () => {
 					icon={LayoutGrid}
 					title={t('apps.saved.title')}
 					action={
-						<div className="flex flex-wrap items-start gap-2">
-							{remoteIcons && apps?.some((app) => !isIcon(app.icon)) && (
-								<IconFinder apps={apps} onDone={reload} />
-							)}
-							<Button onClick={() => open({})}>
-								<Plus />
-								{t('apps.add')}
-							</Button>
-						</div>
+						<Button size="md" onClick={() => open({})}>
+							<Plus />
+							{t('apps.add')}
+						</Button>
 					}
 				>
 					<ErrorState message={reorder.error ?? action.error} />

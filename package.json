@@ -1,7 +1,7 @@
 {
 	"name": "patrolon-admin",
 	"private": true,
-	"version": "0.0.3",
+	"version": "0.0.4",
 	"description": "Administration page for a Patrolon Core server",
 	"author": "Orkun KARAKUŞ (https://orkunkarakus.com)",
 	"license": "AGPL-3.0-or-later",

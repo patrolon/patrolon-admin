@@ -123,7 +123,7 @@ export type ButtonVariant =
 	| 'ghost'
 	| 'danger'
 	| 'destructive';
-export type ButtonSize = 'default' | 'sm' | 'lg' | 'icon';
+export type ButtonSize = 'default' | 'sm' | 'md' | 'lg' | 'icon';
 export type Tone = 'success' | 'warning' | 'danger' | 'info' | 'neutral';
 export type ThemeChoice = 'system' | 'light' | 'dark';
 

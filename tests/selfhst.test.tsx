@@ -162,30 +162,6 @@ describe('ikon seçimi', () => {
 		await act(() => new Promise((resolve) => setTimeout(resolve, 500)));
 
 		expect(fetcher).not.toHaveBeenCalled();
-		expect(screen.queryByRole('button', { name: 'Find icons' })).toBeNull();
 		expect(screen.queryByRole('button', { name: 'Search icons' })).toBeNull();
-	});
-
-	it('eşleşenleri gösterip onayla kaydeder, mevcut ikona dokunmaz', async () => {
-		const own = 'data:image/png;base64,OWN';
-		items = [
-			{ id: 'a', name: 'Grafana', url: 'https://a.test', position: 0 },
-			{
-				id: 'b',
-				name: 'Pi-hole',
-				url: 'https://b.test',
-				position: 1,
-				icon: own,
-			},
-		];
-		await open();
-		await click('Find icons');
-		const dialog = await screen.findByRole('dialog');
-		expect(saved()).toHaveLength(0);
-		await act(async () => {
-			fireEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
-		});
-
-		expect(saved().map((app) => app.id)).toEqual(['a']);
 	});
 });
