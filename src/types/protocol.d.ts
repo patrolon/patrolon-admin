@@ -1,6 +1,8 @@
 // Mirrors the Go types. Copy to src/types/protocol.d.ts in TypeScript clients.
 export type Status = "healthy" | "degraded" | "down" | "unknown";
-export type ResourceKind = "container" | "disk" | "interface" | "check" | "custom" | "ups";
+export type ResourceKind = "container" | "disk" | "interface" | "check" | "custom" | "ups"
+	| "pool" | "drive" | "alert" | "system"
+	| "route" | "service" | "certificate";
 export type Severity = "info" | "warning" | "critical";
 export type IncidentState = "open" | "acknowledged" | "resolved";
 
@@ -332,3 +334,100 @@ export type UPSMetric =
 	| "outputFrequencyHz"
 	| "realPowerWatts"
 	| "apparentPowerVA";
+
+// NAS resources (patrolon-agent-truenas). They belong to the host of the agent.
+// Attribute values are strings; numbers in decimal, times in RFC 3339. Unknown
+// or unreported attributes are absent.
+
+// kind "pool", externalId "pool:<id>". Metrics: "diskPercent", "usedBytes",
+// "totalBytes".
+export type PoolAttributes = Partial<
+	Record<
+		| "poolStatus" // "ONLINE" | "DEGRADED" | "FAULTED" | "OFFLINE" | "UNAVAIL" | "REMOVED"
+		| "poolHealthy" // "true" | "false"
+		| "poolWarning" // "true" | "false"
+		| "statusDetail"
+		| "sizeBytes"
+		| "allocatedBytes"
+		| "freeBytes"
+		| "scanFunction" // "SCRUB" | "RESILVER"
+		| "scanState" // "SCANNING" | "FINISHED" | "CANCELED"
+		| "scanPercent"
+		| "scanErrors"
+		| "scanStartedAt"
+		| "scanEndedAt",
+		string
+	>
+>;
+
+// kind "drive", externalId "drive:<id>". Metric: "temperatureCelsius".
+export type DriveAttributes = Partial<
+	Record<
+		"diskName" | "model" | "serial" | "sizeBytes" | "pool" | "driveType",
+		string
+	>
+>;
+
+// kind "alert", externalId "alert:<id>". Not counted in the dashboard summary.
+export type AlertAttributes = Partial<
+	Record<
+		| "alertLevel" // "INFO" | "NOTICE" | "WARNING" | "ERROR" | "CRITICAL" | "ALERT" | "EMERGENCY"
+		| "alertText"
+		| "alertAt"
+		| "dismissed", // "true" | "false"
+		string
+	>
+>;
+
+// kind "system", externalId "system". Status "down": the NAS API cannot be
+// read and the other resources are the last known ones. Not counted in the
+// dashboard summary.
+export type SystemAttributes = Partial<
+	Record<
+		"version" | "hostname" | "model" | "cores" | "memoryBytes" | "bootedAt",
+		string
+	>
+>;
+
+// Catalog. "apps.list" returns AppsResponse (devices and admin). Admin only:
+// "apps.save" App -> App, "apps.remove" {id}, "apps.suggestions" ->
+// List<AppSuggestion>. Broadcast "apps.changed" has no payload.
+export interface App {
+	id?: string;
+	name: string;
+	description?: string;
+	url: string;
+	icon?: string;
+	resourceId?: string;
+	version?: string;
+	position: number;
+	status?: Status;
+	statusSince?: string;
+	uptimePercent?: number;
+}
+
+export interface AppsResponse {
+	items: App[];
+	traefikConnected: boolean;
+}
+
+export interface AppSuggestion {
+	resourceId: string;
+	name: string;
+	url: string;
+	status: Status;
+}
+
+// Traefik agent. Its host has os "traefik".
+export type RouteAttributes = {
+	rule?: string;
+	service?: string;
+	url?: string;
+	tls?: "true" | "false";
+	entryPoints?: string;
+	provider?: string;
+	error?: string;
+};
+export type ServiceAttributes = { serversUp?: string; serversTotal?: string; provider?: string };
+export type CertificateAttributes = { notAfter?: string };
+export type TraefikMetric = "requestsPerSec" | "error4xxPercent" | "error5xxPercent" | "latencyMs";

@@ -1,7 +1,7 @@
 {
 	"name": "patrolon-admin",
 	"private": true,
-	"version": "0.0.1",
+	"version": "0.0.2",
 	"description": "Administration page for a Patrolon Core server",
 	"author": "Orkun KARAKUŞ (https://orkunkarakus.com)",
 	"license": "AGPL-3.0-or-later",
@@ -23,6 +23,9 @@
 		"check:structure": "bun scripts/check-structure.ts"
 	},
 	"dependencies": {
+		"@dnd-kit/core": "^6.3.1",
+		"@dnd-kit/sortable": "^10.0.0",
+		"@dnd-kit/utilities": "^3.2.2",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
 		"lucide-react": "^1.96.0",

@@ -1,7 +1,8 @@
-import type { AdminStatus, Info, TokenResponse } from './protocol';
+import type { AdminStatus, App, Info, TokenResponse } from './protocol';
 
 export type RouteId =
 	| 'pairing'
+	| 'apps'
 	| 'devices'
 	| 'channels'
 	| 'apikeys'
@@ -66,6 +67,18 @@ export interface ListState<T> {
 	items: T[] | null;
 	error: string | null;
 	reload: () => void;
+}
+
+export interface LoadState<T> {
+	data: T | null;
+	error: string | null;
+	reload: () => Promise<void>;
+}
+
+/** Form content. A new key gives the form fresh state. */
+export interface AppDraft {
+	key: number;
+	app: Partial<App>;
 }
 
 export interface ActionState {
