@@ -10,8 +10,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ConfirmHost from '../src/components/ConfirmHost';
 import { SocketContext } from '../src/hooks/useSocket';
 import { setLocale } from '../src/stores/locale';
-import type { App } from '../src/types/protocol';
+import type { App, AppSuggestion } from '../src/types/protocol';
 import { isHttpUrl, isIcon, moveApp } from '../src/utils/apps';
+import { groupByDomain, mainDomain } from '../src/utils/domains';
 import { createSocketClient } from '../src/utils/socketClient';
 import Apps from '../src/views/Apps';
 import { FakeSocket } from './fakeSocket';
@@ -159,6 +160,149 @@ describe('uygulama yardımcıları', () => {
 		expect(moved.map((item) => [item.id, item.position])).toEqual([['a', 1]]);
 		expect(moved[0]).not.toHaveProperty('status');
 		expect(moveApp([app('a', 0)], 0, 1)).toEqual([]);
+	});
+});
+
+const suggestion = (
+	name: string,
+	url: string,
+	status: AppSuggestion['status'] = 'healthy',
+): AppSuggestion => ({ resourceId: name, name, url, status });
+
+const suggest = (...list: AppSuggestion[]) => {
+	FakeSocket.replies['apps.suggestions'] = () => ({ items: list });
+};
+
+const answer = (name: string) =>
+	act(async () => {
+		fireEvent.click(
+			within(screen.getByRole('dialog')).getByRole('button', { name }),
+		);
+	});
+
+describe('domain gruplama', () => {
+	it('ana domaini host adından çıkarır', () => {
+		expect(mainDomain('https://a.b.example.com:8443/x')).toBe('example.com');
+		expect(mainDomain('http://example.com.')).toBe('example.com');
+		expect(mainDomain('https://git.firma.com.tr')).toBe('firma.com.tr');
+		expect(mainDomain('https://www.shop.co.uk')).toBe('shop.co.uk');
+		for (const url of [
+			'http://10.0.0.2:8080',
+			'http://[2001:db8::1]/',
+			'http://grafana:3000',
+			'geçersiz',
+		]) {
+			expect(mainDomain(url)).toBe('');
+		}
+	});
+
+	it('diğerlerini sona, sorunluları öne alır', () => {
+		const groups = groupByDomain([
+			suggestion('ip', 'http://10.0.0.2'),
+			suggestion('b', 'https://b.z.io'),
+			suggestion('a', 'https://a.z.io'),
+			suggestion('c', 'https://c.z.io', 'down'),
+			suggestion('d', 'https://d.a.io'),
+		]);
+		expect(
+			groups.map((group) => [group.domain, group.items.map((i) => i.name)]),
+		).toEqual([
+			['a.io', ['d']],
+			['z.io', ['c', 'a', 'b']],
+			['', ['ip']],
+		]);
+	});
+});
+
+describe('Traefik önerileri', () => {
+	const many = [
+		suggestion('Grafana', 'https://grafana.example.com'),
+		suggestion('Gitea', 'https://git.firma.com.tr'),
+		suggestion('Vault', 'https://vault.example.com'),
+		suggestion('Router', 'http://10.0.0.1'),
+	];
+
+	it('domaine göre filtreler ve arar', async () => {
+		suggest(...many);
+		await open();
+		const headings = () =>
+			screen.queryAllByRole('heading', { level: 3 }).map((h) => h.textContent);
+		expect(headings()).toEqual(['example.com', 'firma.com.tr', 'Other']);
+		expect(screen.getByRole('button', { name: 'All (4)' })).toBeDefined();
+
+		await click('example.com (2)');
+		expect(headings()).toEqual(['example.com']);
+
+		await click('All (4)');
+		fill('Search by name or address', 'git.firma');
+		expect(headings()).toEqual(['firma.com.tr']);
+		fill('Search by name or address', 'yok');
+		expect(screen.getByText('No suggestion matches.')).toBeDefined();
+	});
+
+	it('onaydan sonra gruptakileri sırayla ekler', async () => {
+		suggest(...many);
+		await open();
+		await click('Add all from example.com');
+		await answer('Cancel');
+		expect(sent('apps.save')).toHaveLength(0);
+
+		await click('Add all from example.com');
+		await answer('Add all');
+		expect(sent('apps.save').map((m) => m.payload)).toEqual([
+			{
+				resourceId: 'Grafana',
+				name: 'Grafana',
+				url: 'https://grafana.example.com',
+				position: 2,
+			},
+			{
+				resourceId: 'Vault',
+				name: 'Vault',
+				url: 'https://vault.example.com',
+				position: 3,
+			},
+		]);
+	});
+
+	it('hata olursa durur ve kaçının eklendiğini gösterir', async () => {
+		suggest(...many);
+		let calls = 0;
+		FakeSocket.replies['apps.save'] = () => {
+			calls += 1;
+			return {};
+		};
+		await open();
+		const socket = FakeSocket.last;
+		const send = socket.send.bind(socket);
+		socket.send = (data: string) => {
+			const message = JSON.parse(data);
+			if (message.type === 'apps.save' && calls === 1) {
+				socket.sent.push(message);
+				queueMicrotask(() =>
+					socket.push({
+						...message,
+						error: { code: 'internal', message: 'boom' },
+					}),
+				);
+				return;
+			}
+			send(data);
+		};
+		await click('Add all from example.com');
+		await answer('Add all');
+
+		expect(screen.getByText(/1 of 2 apps were added. .*boom/)).toBeDefined();
+	});
+
+	it('200 sınırını aşmaz', async () => {
+		items = Array.from({ length: 199 }, (_, i) => app(`x${i}`, i));
+		suggest(...many);
+		await open();
+		await click('Add all from example.com');
+		expect(screen.getByText(/Only 1 of 2 will be added/)).toBeDefined();
+		await answer('Add all');
+		expect(sent('apps.save')).toHaveLength(1);
 	});
 });
 

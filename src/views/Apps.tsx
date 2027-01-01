@@ -74,7 +74,7 @@ const Apps = () => {
 			<div className="grid grid-cols-1 gap-6">
 				<Card
 					icon={LayoutGrid}
-					title={t('apps.title')}
+					title={t('apps.saved.title')}
 					action={
 						<div className="flex flex-wrap items-start gap-2">
 							{remoteIcons && apps?.some((app) => !isIcon(app.icon)) && (
@@ -112,6 +112,7 @@ const Apps = () => {
 						{data.traefikConnected ? (
 							<AppSuggestions
 								apps={apps ?? []}
+								onAdded={reload}
 								onUse={({ resourceId, name, url }) =>
 									open({ resourceId, name, url })
 								}

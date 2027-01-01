@@ -1,4 +1,10 @@
-import type { AdminStatus, App, Info, TokenResponse } from './protocol';
+import type {
+	AdminStatus,
+	App,
+	AppSuggestion,
+	Info,
+	TokenResponse,
+} from './protocol';
 
 export type RouteId =
 	| 'pairing'
@@ -79,6 +85,12 @@ export interface LoadState<T> {
 export interface AppDraft {
 	key: number;
 	app: Partial<App>;
+}
+
+export interface DomainGroup {
+	/** Registrable domain, or '' for addresses that have none. */
+	domain: string;
+	items: AppSuggestion[];
 }
 
 export interface ActionState {

@@ -238,6 +238,22 @@ export const tr: Record<MessageKey, string> = {
 		"Traefik'in bulduğu tüm route'lar katalogda ya da hiç route yok.",
 	'apps.use': 'Ekle',
 	'apps.useLabel': '"{name}" ekle',
+	'apps.saved.title': 'Kayıtlı uygulamalar',
+	'apps.allDomains': 'Tümü',
+	'apps.otherDomain': 'Diğer',
+	'apps.domainFilter': 'Domaine göre filtrele',
+	'apps.search': 'Ada veya adrese göre ara',
+	'apps.searchEmpty': 'Eşleşen öneri yok.',
+	'apps.addAll': 'Tümünü ekle',
+	'apps.addAllLabel': '{domain} altındakilerin tümünü ekle',
+	'apps.addAllTitle': 'Uygulamalar eklensin mi?',
+	'apps.addAllConfirm': 'Kataloğa {count} uygulama eklenecek.',
+	'apps.addAllLimited':
+		'Katalog en fazla {max} uygulama alır. {total} uygulamadan yalnız {count} tanesi eklenecek.',
+	'apps.limitReached':
+		'Katalogda zaten {max} uygulama var, daha fazlası eklenemez.',
+	'apps.addedAll': '{count} uygulama eklendi.',
+	'apps.addAllFailed': '{total} uygulamadan {added} tanesi eklendi. {message}',
 	'apps.traefikOff':
 		"Traefik bağlı değil. Patrolon Traefik agent'ını Traefik'in yanına kurun, Eşleştirme sayfasından agent kodu oluşturun, PATROLON_PAIRING_CODE olarak ayarlayıp agent'ı başlatın. Uygulamaları her zaman elle ekleyebilirsiniz.",
 	'apps.toPairing': 'Eşleştirmeyi aç',
