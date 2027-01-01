@@ -64,7 +64,7 @@ const IconFinder = ({ apps, onDone }: { apps: App[]; onDone: () => void }) => {
 
 	return (
 		<div>
-			<Button variant="outline" disabled={disabled} onClick={find}>
+			<Button variant="ghost" size="sm" disabled={disabled} onClick={find}>
 				<ImageDown />
 				{t('icons.find')}
 			</Button>
