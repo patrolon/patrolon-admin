@@ -5,6 +5,9 @@
     "": {
       "name": "patrolon-admin",
       "dependencies": {
+        "@dnd-kit/core": "^6.3.1",
+        "@dnd-kit/sortable": "^10.0.0",
+        "@dnd-kit/utilities": "^3.2.2",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
         "lucide-react": "^1.96.0",
@@ -105,6 +108,14 @@
     "@conventional-changelog/git-client": ["@conventional-changelog/git-client@3.2.1", "", { "dependencies": { "@simple-libs/child-process-utils": "^2.0.0", "@simple-libs/stream-utils": "^2.0.1", "verkit": "^0.5.0" }, "peerDependencies": { "conventional-commits-filter": "^6.0.1", "conventional-commits-parser": "^7.1.6" }, "optionalPeers": ["conventional-commits-filter", "conventional-commits-parser"] }, "sha512-g1CPcBO0NroS+gKeVqdFsLBwc4CJ2R8h9ZF8QgJi1Ou4UA3WDrSe6X/lc++YAlg+plU8NYSWPqXFambHZGvIVw=="],
 
     "@conventional-changelog/template": ["@conventional-changelog/template@1.4.2", "", {}, "sha512-yi7WlxTPq/SzXDCAKAo5IaaacwUh7qiWyosGKbnBrSUIs3gh/ygQ4kV1AQ7OoVDQBF9qmwGxpfvyEosws9abKQ=="],
+
+    "@dnd-kit/accessibility": ["@dnd-kit/accessibility@3.1.1", "", { "dependencies": { "tslib": "^2.0.0" }, "peerDependencies": { "react": ">=16.8.0" } }, "sha512-2P+YgaXF+gRsIihwwY1gCsQSYnu9Zyj2py8kY5fFvUM1qm2WA2u639R6YNVfU4GWr+ZM5mqEsfHZZLoRONbemw=="],
+
+    "@dnd-kit/core": ["@dnd-kit/core@6.3.1", "", { "dependencies": { "@dnd-kit/accessibility": "^3.1.1", "@dnd-kit/utilities": "^3.2.2", "tslib": "^2.0.0" }, "peerDependencies": { "react": ">=16.8.0", "react-dom": ">=16.8.0" } }, "sha512-xkGBRQQab4RLwgXxoqETICr6S5JlogafbhNsidmrkVv2YRs5MLwpjoF2qpiGjQt8S9AoxtIV603s0GIUpY5eYQ=="],
+
+    "@dnd-kit/sortable": ["@dnd-kit/sortable@10.0.0", "", { "dependencies": { "@dnd-kit/utilities": "^3.2.2", "tslib": "^2.0.0" }, "peerDependencies": { "@dnd-kit/core": "^6.3.0", "react": ">=16.8.0" } }, "sha512-+xqhmIIzvAYMGfBYYnbKuNicfSsk4RksY2XdmJhT+HAC01nix6fHCztU68jooFiMUB01Ky3F0FyOvhG/BZrWkg=="],
+
+    "@dnd-kit/utilities": ["@dnd-kit/utilities@3.2.2", "", { "dependencies": { "tslib": "^2.0.0" }, "peerDependencies": { "react": ">=16.8.0" } }, "sha512-+MKAJEOfaBe5SmV6t34p80MMKhjvUz0vRrvVJbPT0WElzaOJ/1xs+D+KDv+tD/NE5ujfrChEcshd4fLn0wpiqg=="],
 
     "@exodus/bytes": ["@exodus/bytes@1.16.0", "", { "peerDependencies": { "@noble/hashes": "^1.8.0 || ^2.0.0" }, "optionalPeers": ["@noble/hashes"] }, "sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA=="],
 
@@ -493,6 +504,8 @@
     "tough-cookie": ["tough-cookie@6.1.1", "", { "dependencies": { "tldts": "^7.0.5" } }, "sha512-rc1lW5ADTz0l5vDXcz/9SU9ud2n5c3eNyDHOaQjf1Qxiu6F4s/DcyCDRsRQ1E2jrgxrS9ig3WhK50nZtuoQ0Dw=="],
 
     "tr46": ["tr46@7.0.0", "", { "dependencies": { "punycode": "^2.3.1" } }, "sha512-BcDSDW+SIGWVOns1Zm6Yg91q9AEj7eaID0QDY9oIqJD1A8dscNwMcl9Sms2DeuWCNov1X0/oXanHGYQBSLwZsg=="],
+
+    "tslib": ["tslib@2.9.1", "", {}, "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA=="],
 
     "typescript": ["typescript@7.1.2", "", { "optionalDependencies": { "@typescript/typescript-aix-ppc64": "7.1.2", "@typescript/typescript-android-arm64": "7.1.2", "@typescript/typescript-darwin-arm64": "7.1.2", "@typescript/typescript-darwin-x64": "7.1.2", "@typescript/typescript-freebsd-arm64": "7.1.2", "@typescript/typescript-freebsd-x64": "7.1.2", "@typescript/typescript-linux-arm": "7.1.2", "@typescript/typescript-linux-arm64": "7.1.2", "@typescript/typescript-linux-loong64": "7.1.2", "@typescript/typescript-linux-mips64el": "7.1.2", "@typescript/typescript-linux-ppc64": "7.1.2", "@typescript/typescript-linux-riscv64": "7.1.2", "@typescript/typescript-linux-s390x": "7.1.2", "@typescript/typescript-linux-x64": "7.1.2", "@typescript/typescript-netbsd-arm64": "7.1.2", "@typescript/typescript-netbsd-x64": "7.1.2", "@typescript/typescript-openbsd-arm64": "7.1.2", "@typescript/typescript-openbsd-x64": "7.1.2", "@typescript/typescript-sunos-x64": "7.1.2", "@typescript/typescript-win32-arm64": "7.1.2", "@typescript/typescript-win32-x64": "7.1.2" }, "bin": { "tsc": "bin/tsc" } }, "sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog=="],
 

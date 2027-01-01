@@ -1,5 +1,6 @@
 import {
 	KeyRound,
+	LayoutGrid,
 	LogOut,
 	type LucideIcon,
 	MonitorSmartphone,
@@ -19,6 +20,7 @@ import Button from './ui/Button';
 
 const ICONS: Record<RouteId, LucideIcon> = {
 	pairing: QrCode,
+	apps: LayoutGrid,
 	devices: MonitorSmartphone,
 	integrations: PlugZap,
 	channels: Send,

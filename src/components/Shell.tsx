@@ -9,6 +9,7 @@ import { fetchInfo } from '../utils/fetchInfo';
 import { logout } from '../utils/logout';
 import { createSocketClient } from '../utils/socketClient';
 import ApiKeys from '../views/ApiKeys';
+import Apps from '../views/Apps';
 import Channels from '../views/Channels';
 import Devices from '../views/Devices';
 import Integrations from '../views/Integrations';
@@ -25,6 +26,7 @@ import Dialog from './ui/Dialog';
 
 const VIEWS = {
 	pairing: Pairing,
+	apps: Apps,
 	devices: Devices,
 	integrations: Integrations,
 	channels: Channels,

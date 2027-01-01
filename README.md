@@ -62,6 +62,7 @@ The screenshots show made up data.
 | 🟢 **Devices** | Live connections, revoking phones and removing agents |
 | 🔋 **Integrations** | NUT (UPS) servers, read only, with status and the units found |
 | 🔔 **Channels** | ntfy, webhook, Telegram and Native Push, with a test message |
+| 🧩 **Apps** | The app catalog of the mobile app, ordered by drag and drop, with icons you upload or take from selfh.st/icons |
 | 🗝️ **API keys** | For your own scripts; a key is shown once |
 | 🌍 **Comfort** | English and Turkish, light and dark theme |
 
@@ -72,6 +73,14 @@ flowchart LR
     token["First setup<br/>admin token"] --> password["Set a password<br/>12 to 128 characters"]
     password --> closed["Token is refused"]
 ```
+
+## 🖼️ App icons
+
+Icons offered in the Apps section come from [selfh.st/icons](https://selfh.st/icons),
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They are
+resized to at most 128x128 before being saved. Logos may be trademarks of their
+owners. The browser downloads them from `cdn.jsdelivr.net`, which therefore sees
+your IP address and the icons requested; turn this off under Settings.
 
 ## 📖 Documentation
 
@@ -100,8 +109,8 @@ The full picture, limits included, is on the **[security page](https://patrolon.
 Image: `ghcr.io/patrolon/patrolon-admin`. Release images carry an SBOM and build provenance and are signed with [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) (keyless).
 
 ```sh
-cosign verify ghcr.io/patrolon/patrolon-admin:0.0.1 \
-  --certificate-identity https://github.com/patrolon/patrolon-admin/.github/workflows/ci.yml@refs/tags/v0.0.1 \
+cosign verify ghcr.io/patrolon/patrolon-admin:0.0.2 \
+  --certificate-identity https://github.com/patrolon/patrolon-admin/.github/workflows/ci.yml@refs/tags/v0.0.2 \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
