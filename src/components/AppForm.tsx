@@ -112,7 +112,9 @@ const AppForm = ({
 				/>
 				<SelectField
 					label={t('apps.resource')}
-					hint={t('apps.resourceHint')}
+					hint={t(
+						customHealth ? 'apps.resourceVersionHint' : 'apps.resourceHint',
+					)}
 					value={resourceId}
 					onChange={(event) => setResourceId(event.target.value)}
 				>

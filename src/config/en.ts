@@ -222,6 +222,7 @@ export const en = {
 	'apps.version': 'Version (optional)',
 	'apps.resource': 'Linked resource',
 	'apps.resourceHint': 'Status and uptime come from this resource.',
+	'apps.resourceVersionHint': 'Only the version comes from this resource.',
 	'apps.resourceNone': 'None',
 	'apps.icon': 'Icon (PNG, JPEG or WebP)',
 	'apps.iconRemove': 'Remove icon',

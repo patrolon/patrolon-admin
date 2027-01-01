@@ -230,6 +230,7 @@ export const tr: Record<MessageKey, string> = {
 	'apps.version': 'Sürüm (isteğe bağlı)',
 	'apps.resource': 'Bağlı kaynak',
 	'apps.resourceHint': 'Durum ve çalışma oranı bu kaynaktan gelir.',
+	'apps.resourceVersionHint': 'Yalnız sürüm bilgisi bu kaynaktan gelir.',
 	'apps.resourceNone': 'Yok',
 	'apps.icon': 'İkon (PNG, JPEG veya WebP)',
 	'apps.iconRemove': 'İkonu kaldır',
