@@ -101,6 +101,7 @@ export const en = {
 	'integrations.host': 'Address',
 	'integrations.port': 'Port',
 	'integrations.add': 'Add server',
+	'integrations.submit': 'Add',
 	'integrations.ok': 'ok',
 	'integrations.error': 'error',
 	'integrations.pending': 'pending',

@@ -5,7 +5,7 @@ import {
 	Server,
 	Trash2,
 } from 'lucide-react';
-import { type FormEvent, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAction } from '../hooks/useAction';
 import { useList } from '../hooks/useList';
 import { useSocket } from '../hooks/useSocket';
@@ -18,18 +18,15 @@ import { formatDate } from '../utils/format';
 import ErrorState from './ErrorState';
 import ListContent from './ListContent';
 import NameCell from './NameCell';
+import NutServerModal from './NutServerModal';
 import StatCard from './StatCard';
 import Badge from './ui/Badge';
 import Button from './ui/Button';
 import Card from './ui/Card';
-import Field from './ui/Field';
 import Table from './ui/Table';
 
-const DEFAULT_PORT = '3493';
 // There is no broadcast for sync results, so the list is polled.
 const POLL_MS = 15_000;
-// Core answers a create request only after its first poll of the server.
-const CREATE_TIMEOUT_MS = 30_000;
 const RELOAD_ON = ['event.created'] as const;
 const TONES = { ok: 'success', error: 'danger', pending: 'warning' } as const;
 
@@ -42,9 +39,7 @@ const NutServers = () => {
 		RELOAD_ON,
 	);
 	const action = useAction();
-	const [name, setName] = useState('');
-	const [host, setHost] = useState('');
-	const [port, setPort] = useState(DEFAULT_PORT);
+	const [adding, setAdding] = useState(false);
 	const disabled = action.busy || status !== 'open';
 
 	useEffect(() => {
@@ -54,27 +49,6 @@ const NutServers = () => {
 		const timer = setInterval(reload, POLL_MS);
 		return () => clearInterval(timer);
 	}, [status, reload]);
-
-	const create = (event: FormEvent) => {
-		event.preventDefault();
-		action.run(async () => {
-			await client.request(
-				'integrations.create',
-				{
-					type: 'nut',
-					name: name.trim(),
-					host: host.trim(),
-					port: Number(port),
-				},
-				CREATE_TIMEOUT_MS,
-			);
-			toast(t('integrations.added', { name: name.trim() }));
-			setName('');
-			setHost('');
-			setPort(DEFAULT_PORT);
-			reload();
-		});
-	};
 
 	const remove = async (item: Integration) => {
 		const agreed = await confirm({
@@ -119,50 +93,16 @@ const NutServers = () => {
 			</div>
 			<div className="grid grid-cols-1 gap-6">
 				<Card
-					icon={Plus}
-					title={t('integrations.new')}
-					description={t('integrations.hint')}
-				>
-					<form
-						onSubmit={create}
-						className="grid gap-4 sm:grid-cols-[1fr_1fr_7rem]"
-					>
-						<Field
-							label={t('common.name')}
-							required
-							maxLength={100}
-							value={name}
-							onChange={(event) => setName(event.target.value)}
-						/>
-						<Field
-							label={t('integrations.host')}
-							required
-							maxLength={253}
-							placeholder="192.168.1.10"
-							value={host}
-							onChange={(event) => setHost(event.target.value)}
-						/>
-						<Field
-							label={t('integrations.port')}
-							type="number"
-							required
-							min={1}
-							max={65535}
-							value={port}
-							onChange={(event) => setPort(event.target.value)}
-						/>
-						<Button
-							type="submit"
-							disabled={disabled}
-							className="sm:justify-self-start"
-						>
+					icon={Server}
+					title={t('integrations.title')}
+					action={
+						<Button size="md" onClick={() => setAdding(true)}>
 							<Plus />
 							{t('integrations.add')}
 						</Button>
-					</form>
+					}
+				>
 					<ErrorState message={action.error} />
-				</Card>
-				<Card icon={Server} title={t('integrations.title')}>
 					<ListContent
 						items={items}
 						error={error}
@@ -234,6 +174,14 @@ const NutServers = () => {
 					</ListContent>
 				</Card>
 			</div>
+			<NutServerModal
+				open={adding}
+				onDone={() => {
+					setAdding(false);
+					reload();
+				}}
+				onClose={() => setAdding(false)}
+			/>
 		</>
 	);
 };

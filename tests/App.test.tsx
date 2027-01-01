@@ -380,13 +380,14 @@ describe('NUT sunucuları', () => {
 
 		expect(screen.getByText('connection refused')).toBeDefined();
 		expect(screen.getByText('ups2')).toBeDefined();
+		await click('Add server');
 		fireEvent.change(screen.getByLabelText('Name'), {
 			target: { value: 'Home' },
 		});
 		fireEvent.change(screen.getByLabelText('Address'), {
 			target: { value: 'nut.local' },
 		});
-		await click('Add server');
+		await click('Add');
 
 		const sent = FakeSocket.last.sent.find(
 			(message) => message.type === 'integrations.create',
