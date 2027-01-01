@@ -26,6 +26,13 @@ const TWO_PART_SUFFIXES = new Set([
 // The URL parser has already normalised every IPv4 spelling to this one.
 const IPV4 = /^\d+\.\d+\.\d+\.\d+$/;
 
+const FAVICON =
+	/^data:image\/(png|jpeg|webp|gif|x-icon|vnd\.microsoft\.icon)[;,]/;
+
+/** The icon when it is an embedded picture that is safe to draw. */
+export const faviconOf = (icon: string | undefined) =>
+	icon && FAVICON.test(icon) ? icon : undefined;
+
 const PROBLEM_RANK = { down: 0, degraded: 1, healthy: 2, unknown: 2 } as const;
 
 /** '' for an IP address, a single-label name or an unreadable address. */
