@@ -331,6 +331,59 @@ describe('uygulamalar sayfası', () => {
 		expect(sent('apps.save')).toHaveLength(0);
 	});
 
+	it('özel sağlık adresi yalnız switch açıkken istenir ve gönderilir', async () => {
+		await open();
+		await click('Add app');
+		fill('Name', 'Yeni');
+		fill('Address (URL)', 'https://yeni.example.com');
+		expect(screen.queryByLabelText('Health address (URL)')).toBeNull();
+		const toggle = screen.getByRole('switch', {
+			name: 'Custom health address',
+		});
+
+		fireEvent.click(toggle);
+		const field = screen.getByLabelText('Health address (URL)');
+		expect((field as HTMLInputElement).required).toBe(true);
+		fill('Health address (URL)', 'ftp://yeni.example.com/health');
+		await submit();
+		expect(sent('apps.save')).toHaveLength(0);
+
+		fill('Health address (URL)', ' https://yeni.example.com/health ');
+		await submit();
+		expect(sent('apps.save')[0]?.payload).toMatchObject({
+			healthUrl: 'https://yeni.example.com/health',
+		});
+	});
+
+	it('kayıtlı sağlık adresiyle açılır, kapatılınca göndermez', async () => {
+		items = [{ ...app('a', 0), healthUrl: 'https://a.example.com/health' }];
+		await open();
+		await click('Edit');
+		const toggle = screen.getByRole('switch', {
+			name: 'Custom health address',
+		}) as HTMLInputElement;
+		expect(toggle.checked).toBe(true);
+		expect(
+			(screen.getByLabelText('Health address (URL)') as HTMLInputElement).value,
+		).toBe('https://a.example.com/health');
+
+		fireEvent.click(toggle);
+		await click('Save');
+		expect(sent('apps.save')[0]?.payload).not.toHaveProperty('healthUrl');
+	});
+
+	it('sıralarken sağlık adresini korur', async () => {
+		items = [
+			app('a', 0),
+			{ ...app('b', 1), healthUrl: 'https://b.example.com/health' },
+		];
+		await open();
+		await keyboardMove('App b');
+		expect(sent('apps.save')[0]?.payload).toMatchObject({
+			healthUrl: 'https://b.example.com/health',
+		});
+	});
+
 	it('modal yalnız istenince açılır ve kaydedince kapanır', async () => {
 		await open();
 		expect(screen.queryByRole('dialog')).toBeNull();

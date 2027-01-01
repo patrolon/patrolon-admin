@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react';
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useId, useState } from 'react';
 import { useAction } from '../hooks/useAction';
 import { useAutoIcon } from '../hooks/useAutoIcon';
 import { useSocket } from '../hooks/useSocket';
@@ -13,6 +13,7 @@ import IconInput from './IconInput';
 import Button from './ui/Button';
 import Field from './ui/Field';
 import SelectField from './ui/SelectField';
+import Switch from './ui/Switch';
 
 const AppForm = ({
 	initial,
@@ -41,13 +42,17 @@ const AppForm = ({
 	const remote = useRemoteIcons();
 	const automatic = useAutoIcon(remote && chosen === null, name, url.trim());
 	const icon = chosen ?? automatic;
+	const [customHealth, setCustomHealth] = useState(Boolean(initial.healthUrl));
+	const [healthUrl, setHealthUrl] = useState(initial.healthUrl ?? '');
+	const healthHintId = useId();
 	const [invalid, setInvalid] = useState(false);
 	const disabled = action.busy || status !== 'open';
 
 	const save = (event: FormEvent) => {
 		event.preventDefault();
 		const address = url.trim();
-		if (!isHttpUrl(address)) {
+		const health = customHealth ? healthUrl.trim() : undefined;
+		if (!isHttpUrl(address) || (health !== undefined && !isHttpUrl(health))) {
 			setInvalid(true);
 			return;
 		}
@@ -56,6 +61,7 @@ const AppForm = ({
 			id: initial.id,
 			name: name.trim(),
 			url: address,
+			healthUrl: health,
 			description: description.trim() || undefined,
 			version: version.trim() || undefined,
 			resourceId: resourceId || undefined,
@@ -106,7 +112,9 @@ const AppForm = ({
 				/>
 				<SelectField
 					label={t('apps.resource')}
-					hint={t('apps.resourceHint')}
+					hint={t(
+						customHealth ? 'apps.resourceVersionHint' : 'apps.resourceHint',
+					)}
 					value={resourceId}
 					onChange={(event) => setResourceId(event.target.value)}
 				>
@@ -118,6 +126,29 @@ const AppForm = ({
 						</option>
 					))}
 				</SelectField>
+			</div>
+			<div className="grid justify-items-start gap-1.5">
+				<Switch
+					label={t('apps.healthCustom')}
+					aria-describedby={healthHintId}
+					checked={customHealth}
+					onChange={(event) => setCustomHealth(event.target.checked)}
+				/>
+				<p id={healthHintId} className="text-muted-foreground text-xs">
+					{t('apps.healthHint')}
+				</p>
+				{customHealth && (
+					<Field
+						className="w-full"
+						label={t('apps.healthUrl')}
+						type="url"
+						required
+						maxLength={2048}
+						placeholder="https://app.example.com/health"
+						value={healthUrl}
+						onChange={(event) => setHealthUrl(event.target.value)}
+					/>
+				)}
 			</div>
 			<IconInput name={name} icon={icon} onChange={setChosen} />
 			{invalid && (
