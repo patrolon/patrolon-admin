@@ -11,7 +11,12 @@ const RELOAD_ON = ['presence.changed'] as const;
 
 const Devices = () => {
 	const t = useT();
-	const presence = useList<Presence>('presence.list', RELOAD_ON);
+	const connections = useList<Presence>('presence.list', RELOAD_ON);
+	// Agents are listed with the integrations.
+	const presence = {
+		...connections,
+		items: connections.items?.filter((item) => item.kind !== 'agent') ?? null,
+	};
 	const devices = useList<Device>('devices.list', RELOAD_ON);
 	const online = (items: { online: boolean }[] | null) =>
 		items?.filter((item) => item.online).length ?? null;
