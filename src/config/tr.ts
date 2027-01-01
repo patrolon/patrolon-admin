@@ -105,6 +105,7 @@ export const tr: Record<MessageKey, string> = {
 	'integrations.host': 'Adres',
 	'integrations.port': 'Port',
 	'integrations.add': 'Sunucu ekle',
+	'integrations.submit': 'Ekle',
 	'integrations.ok': 'tamam',
 	'integrations.error': 'hata',
 	'integrations.pending': 'bekliyor',
